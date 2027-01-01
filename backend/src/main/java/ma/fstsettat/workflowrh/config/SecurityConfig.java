@@ -66,6 +66,7 @@ public class SecurityConfig {
                         "/swagger-resources/**",
                         "/webjars/**").permitAll()
                 .requestMatchers("/api/users", "/api/users/**").hasRole("ADMIN")
+                .requestMatchers("/actuator/health", "/actuator/prometheus").permitAll()
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
